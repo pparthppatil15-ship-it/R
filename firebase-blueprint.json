@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated traveler or hotel partner profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user"]
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "HotelPublic": {
+      "title": "HotelPublic",
+      "description": "Publicly browsable registered hotel listing without private contact PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "pricePerNightInr": {
+          "type": "number",
+          "description": "Room rate per night in INR."
+        },
+        "roomsAvailable": {
+          "type": "number",
+          "description": "Total available rooms."
+        },
+        "roomType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "checkInTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "checkOutTime": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "amenities": {
+          "type": "array",
+          "description": "Bounded list of up to 10 hotel amenities."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "city",
+        "country",
+        "address",
+        "description",
+        "pricePerNightInr",
+        "roomsAvailable",
+        "roomType",
+        "checkInTime",
+        "checkOutTime",
+        "amenities",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HotelPrivateContact": {
+      "title": "HotelPrivateContact",
+      "description": "Private hotel contact PII isolated strictly to hotel owner and maker/admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "contactEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "managerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "contactEmail", "contactPhone", "managerName", "updatedAt"]
+    },
+    "HotelBooking": {
+      "title": "HotelBooking",
+      "description": "Guest hotel reservation and ticket confirmation record.",
+      "type": "object",
+      "properties": {
+        "ticketCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hotelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hotelName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hotelOwnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "checkInDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "checkOutDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "nights": {
+          "type": "number"
+        },
+        "rooms": {
+          "type": "number"
+        },
+        "guests": {
+          "type": "number"
+        },
+        "totalInr": {
+          "type": "number"
+        },
+        "paymentProvider": {
+          "type": "string",
+          "enum": ["razorpay", "stripe", "pending_gateway"]
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "awaiting_payment", "cancelled"]
+        },
+        "bookingStatus": {
+          "type": "string",
+          "enum": ["confirmed", "requested", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ticketCode",
+        "hotelId",
+        "hotelName",
+        "hotelOwnerId",
+        "guestUid",
+        "guestName",
+        "checkInDate",
+        "checkOutDate",
+        "nights",
+        "rooms",
+        "guests",
+        "totalInr",
+        "paymentProvider",
+        "paymentStatus",
+        "bookingStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TravelerReview": {
+      "title": "TravelerReview",
+      "description": "Public traveler experience review linked to a destination.",
+      "type": "object",
+      "properties": {
+        "destinationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "destinationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "visitSeason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200
+        },
+        "tips": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "destinationId",
+        "destinationName",
+        "authorId",
+        "authorName",
+        "rating",
+        "visitSeason",
+        "title",
+        "comment",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated strictly to the owner or maker/admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Trusted admin marker collection managed outside client SDK."
+    },
+    "/hotels/{hotelId}": {
+      "schema": { "$ref": "#/entities/HotelPublic" },
+      "description": "Public hotel catalog registered by verified partners."
+    },
+    "/hotels/{hotelId}/private/contact": {
+      "schema": { "$ref": "#/entities/HotelPrivateContact" },
+      "description": "Private hotel contact PII isolated strictly to hotel owner and admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/HotelBooking" },
+      "description": "Hotel reservation records readable only by guest, hotel owner, or admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/TravelerReview" },
+      "description": "Public traveler reviews authored by signed-in users."
+    }
+  }
+}

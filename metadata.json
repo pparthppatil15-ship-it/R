@@ -1,0 +1,6 @@
+{
+  "name": "TRAVELVERSE",
+  "description": "Explore Beyond Boundaries — Global and India travel discovery platform with live interactive maps, 112 exploration categories, AI travel assistant, trip planner, destination safety advisories, and traveler reviews.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
